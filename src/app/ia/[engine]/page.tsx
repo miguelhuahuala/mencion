@@ -55,6 +55,11 @@ export default async function EnginePage({ params }: { params: Promise<{ engine:
               <li key={h} className="flex gap-3"><span aria-hidden className="mt-0.5 text-accent">✓</span><span>{h}</span></li>
             ))}
           </ul>
+          <p className="mt-4 border-t border-line pt-3 text-xs text-muted">
+            Las consultas se hacen a través de las APIs de{" "}
+            <a href="https://dataforseo.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">DataForSEO</a>, un
+            proveedor de datos para SEO. <Link href="/metodologia" className="text-accent underline underline-offset-2">Ver metodología</Link>.
+          </p>
         </div>
         <div className="card p-6">
           <h2 className="text-xl font-semibold">Por qué importa</h2>

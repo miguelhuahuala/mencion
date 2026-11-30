@@ -42,7 +42,7 @@ const values = [
 
 const steps = [
   ["Configura tu marca", "Tu marca, tu dominio, tus competidores y las preguntas que tus clientes le hacen a la IA."],
-  ["Preguntamos a 4 IAs", "Hacemos esas preguntas en ChatGPT, Claude, Gemini y Perplexity, con búsqueda web y desde tu país."],
+  ["Preguntamos a 4 IAs", "Hacemos esas preguntas en ChatGPT, Claude, Gemini y Perplexity a través de las APIs de DataForSEO, con búsqueda web y desde tu país."],
   ["Mide y actúa", "Ves en cuántas respuestas apareces, en qué posición, frente a quién y qué sitios citan las IAs."],
 ];
 

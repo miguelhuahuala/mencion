@@ -28,8 +28,8 @@ export const PUBLIC_PAGES: PublicPage[] = [
   { path: "/funciones", updated: "2026-11-25", changeFrequency: "monthly", priority: 0.8 },
   ...FEATURES.map((f) => ({ path: `/funciones/${f.slug}`, updated: "2026-11-25", changeFrequency: "monthly" as const, priority: 0.7 })),
   { path: "/planes", updated: "2026-11-25", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/metodologia", updated: "2026-11-25", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/metodologia", updated: "2026-11-30", changeFrequency: "monthly", priority: 0.6 },
   { path: "/registro", updated: "2026-11-25", changeFrequency: "yearly", priority: 0.7 },
-  { path: "/privacidad", updated: "2026-11-25", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/privacidad", updated: "2026-11-30", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terminos", updated: "2026-11-25", changeFrequency: "yearly", priority: 0.3 },
 ];
