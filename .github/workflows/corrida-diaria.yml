@@ -5,7 +5,9 @@ name: Corrida diaria
 
 on:
   schedule:
-    - cron: "0 12 * * *" # 07:00 hora de Perú (UTC-5)
+    # Cada 3 horas: GitHub suele atrasar los cron varias horas. No duplica mediciones:
+    # cada proyecto solo se mide si ya le toca (una vez por semana).
+    - cron: "15 */3 * * *"
   workflow_dispatch: {}
 
 jobs:

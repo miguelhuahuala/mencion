@@ -30,6 +30,12 @@ export async function monthlyBudget() {
   return { cap, spent, exhausted: cap > 0 && spent >= cap };
 }
 
+/** Lima es UTC-5 todo el año (sin horario de verano). */
+const LIMA_OFFSET_MS = 5 * 3600_000;
+/** Medianoche (hora de Lima) del día al que pertenece `d`. */
+export const limaDayStart = (d: Date) =>
+  new Date(Math.floor((d.getTime() - LIMA_OFFSET_MS) / 86400_000) * 86400_000 + LIMA_OFFSET_MS);
+
 /**
  * ¿Se puede lanzar una medición del proyecto ahora?
  * Manual: según el plan (admin sin espera). Programada (cron): semanal para todos y siempre dentro del tope mensual.
@@ -42,7 +48,9 @@ export async function runAvailability(projectId: string, user: { role: string } 
       orderBy: { startedAt: "desc" },
     });
     if (last) {
-      const nextAt = new Date(last.startedAt.getTime() + intervalDays * 86400_000);
+      let nextAt = new Date(last.startedAt.getTime() + intervalDays * 86400_000);
+      // El cron de GitHub puede pasar a cualquier hora: la corrida programada vale desde el inicio del día (hora de Lima).
+      if (scheduled) nextAt = limaDayStart(nextAt);
       if (nextAt > new Date()) return { ok: false as const, reason: "interval" as const, nextAt };
     }
   }
